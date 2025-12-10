@@ -1,0 +1,13 @@
+{
+  "name": "magiclp-theme",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "tailwindcss -i ./resources/css/app.css -o ./assets/css/app.css --watch",
+    "build": "tailwindcss -i ./resources/css/app.css -o ./assets/css/app.css --minify"
+  },
+  "devDependencies": {
+    "tailwindcss": "^4.1.17",
+    "@tailwindcss/cli": "^4.1.17"
+  }
+}

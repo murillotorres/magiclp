@@ -1,0 +1,27 @@
+@import "tailwindcss";
+
+/* Configuração básica de tema via @theme (Tailwind 4) */
+@theme {
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui,
+    sans-serif;
+  --color-magic-bg: #020617;
+  --color-magic-text: #e5e7eb;
+  --color-magic-accent: #38bdf8;
+}
+
+/* Alguns helpers para o tema */
+@layer components {
+  .container-page {
+    margin-inline: auto;
+    max-width: 1100px;
+    padding-inline: 1rem;
+  }
+
+  .section-padding {
+    @apply py-12 md:py-16;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center rounded-lg px-4 py-2 text-sm font-medium text-white bg-sky-600 hover:bg-sky-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-sky-500;
+  }
+}
