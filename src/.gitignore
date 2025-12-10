@@ -1,45 +1,9 @@
-# ------------------------------------
-# WordPress core - não versionar
-# ------------------------------------
-src/*
-!src/wp-content/
-
-# Dentro de wp-content, ignore tudo...
-src/wp-content/*
-# ...menos themes e plugins
-!src/wp-content/themes/
-!src/wp-content/plugins/
-
-# Dentro de themes, ignore tudo...
-src/wp-content/themes/*
-# ...menos o seu tema magiclp
-!src/wp-content/themes/magiclp/
-
-# Uploads, cache, etc.
-src/wp-content/uploads/
-src/wp-content/cache/
-src/wp-content/upgrade/
-src/wp-content/ai1wm-backups/
-
-# ------------------------------------
-# Node / build
-# ------------------------------------
-node_modules/
-npm-debug.log*
-yarn.lock
-pnpm-lock.yaml
-
-# ------------------------------------
-# Docker / banco / backups
-# ------------------------------------
-db_data/
-*.sql
-*.sql.gz
-
-# ------------------------------------
-# Sistema
-# ------------------------------------
-.DS_Store
-Thumbs.db
-.idea/
-.vscode/
+# Ignore wordpress core files and directories
+/*
+!.gitignore
+!wp-content/
+ 
+wp-content/*
+!wp-content/plugins/
+!wp-content/themes/
+ 
