@@ -1,0 +1,70 @@
+version: "3.9"
+
+services:
+  db:
+    image: mysql:8.0
+    container_name: magiclp_db
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: magiclp_wp
+      MYSQL_USER: magiclp_user
+      MYSQL_PASSWORD: magiclp_pass
+      MYSQL_ROOT_PASSWORD: magiclp_root
+    volumes:
+      - magiclp_db_data:/var/lib/mysql
+    networks:
+      - magiclp-network
+
+  wordpress:
+    build:
+      context: ./php
+      dockerfile: Dockerfile
+    container_name: magiclp_app
+    restart: unless-stopped
+    depends_on:
+      - db
+    environment:
+      WORDPRESS_DB_HOST: db:3306
+      WORDPRESS_DB_USER: magiclp_user
+      WORDPRESS_DB_PASSWORD: magiclp_pass
+      WORDPRESS_DB_NAME: magiclp_wp
+    volumes:
+      - ./src:/var/www/html
+    networks:
+      - magiclp-network
+
+  nginx:
+    image: nginx:latest
+    container_name: magiclp_nginx
+    restart: unless-stopped
+    depends_on:
+      - wordpress
+    ports:
+      - "8080:80"
+    volumes:
+      - ./src:/var/www/html
+      - ./nginx/default.conf:/etc/nginx/conf.d/default.conf
+    networks:
+      - magiclp-network
+
+  phpmyadmin:
+    image: phpmyadmin/phpmyadmin:latest
+    container_name: magiclp_phpmyadmin
+    restart: unless-stopped
+    depends_on:
+      - db
+    ports:
+      - "8081:80"
+    environment:
+      PMA_HOST: db
+      PMA_USER: root
+      PMA_PASSWORD: magiclp_root
+    networks:
+      - magiclp-network
+
+volumes:
+  magiclp_db_data:
+
+networks:
+  magiclp-network:
+    driver: bridge
